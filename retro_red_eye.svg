@@ -29,15 +29,10 @@
       " />
     </clipPath>
 
-    <!-- Subtle Glitch Shift Filter -->
-    <filter id="analogNoise">
-      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="1" result="noise" />
-      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.12 0" />
-      <feComposite in="SourceGraphic" in2="noise" operator="over" />
-    </filter>
+    
   </defs>
 
-  <style>
+  <style><![CDATA[
     /* Analog Eye Tracking */
     @keyframes saccadeLook {
       0%, 15% { transform: translate(0px, 0px); }
@@ -57,7 +52,7 @@
       50%      { transform: scale(1.08); }
     }
 
-    /* Creepy Blink (Lids snapping shut & reopening) */
+    /* Creepy Blink (Lids snapping shut and reopening) */
     @keyframes analogBlink {
       0%, 93%, 100% { transform: scaleY(0); }
       95%           { transform: scaleY(1); }
@@ -97,7 +92,7 @@
     .scan-layer {
       animation: scanFlicker 0.15s steps(3) infinite;
     }
-  </style>
+  ]]></style>
 
   <!-- Pitch Black Background -->
   <rect width="100%" height="100%" fill="#000000" />
