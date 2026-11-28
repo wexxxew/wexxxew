@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="100%" height="480">
+  <defs>
+    <!-- Glow filter for ASCII runes and eyes -->
+    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    @keyframes blinkCursor {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    @keyframes visorPulse {
+      0%, 100% { fill: #38bdf8; filter: drop-shadow(0 0 4px #38bdf8); }
+      50% { fill: #00f3ff; filter: drop-shadow(0 0 12px #00f3ff) drop-shadow(0 0 20px #38bdf8); }
+    }
+    @keyframes bladeRunes {
+      0%, 100% { fill: #38bdf8; opacity: 0.6; }
+      50% { fill: #ffffff; opacity: 1; filter: drop-shadow(0 0 8px #00f3ff); }
+    }
+    @keyframes matrixGlitch {
+      0%, 90%, 100% { opacity: 0.7; }
+      92% { opacity: 1; fill: #00f3ff; }
+      94% { opacity: 0.4; }
+    }
+
+    .cursor { animation: blinkCursor 1s step-end infinite; }
+    .visor-eye { animation: visorPulse 2.5s ease-in-out infinite; font-weight: bold; }
+    .blade-anim { animation: bladeRunes 3s ease-in-out infinite; }
+    .glitch { animation: matrixGlitch 4s infinite; }
+
+    .t-bg { fill: #0d1117; stroke: #30363d; stroke-width: 1.5; }
+    .t-bar { fill: #161b22; stroke: #30363d; stroke-width: 1; }
+    .t-font {
+      font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+      font-size: 13px;
+      line-height: 1.25;
+      white-space: pre;
+    }
+    .c-dim   { fill: #484f58; }
+    .c-kw    { fill: #ff7b72; font-weight: 600; } /* keywords */
+    .c-fn    { fill: #d2a8ff; }                   /* functions */
+    .c-str   { fill: #a5d6ff; }                   /* strings */
+    .c-type  { fill: #ffa657; }                   /* types */
+    .c-sym   { fill: #79c0ff; }                   /* symbols */
+    .c-body  { fill: #8b949e; }                   /* armor ascii */
+    .c-neon  { fill: #00f3ff; font-weight: bold; }
+  </style>
+
+  <!-- Terminal Window Background -->
+  <rect width="100%" height="100%" rx="10" class="t-bg" />
+  
+  <!-- Window Header Bar -->
+  <path d="M 0 10 C 0 4.5, 4.5 0, 10 0 L 790 0 C 795.5 0, 800 4.5, 800 10 L 800 36 L 0 36 Z" class="t-bar" />
+  
+  <!-- Terminal Control Dots -->
+  <circle cx="20" cy="18" r="6" fill="#ff5f56" />
+  <circle cx="40" cy="18" r="6" fill="#ffbd2e" />
+  <circle cx="60" cy="18" r="6" fill="#27c93f" />
+
+  <!-- Window Title -->
+  <text x="400" y="22" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" fill="#8b949e">
+    wexxxew@knight: ~/soul/main.go
+  </text>
+
+  <!-- PURE CODE ASCII ART KNIGHT -->
+  <g class="t-font" transform="translate(140, 65)">
+    <!-- Line 1 -->
+    <text y="0"><tspan class="c-dim">// ----------------------------------------------------</tspan></text>
+    <!-- Line 2 -->
+    <text y="18"><tspan class="c-dim">// [ASCII CODE KNIGHT] - FORGED FROM PURE SYNTAX</tspan></text>
+    <!-- Line 3 -->
+    <text y="36"><tspan class="c-dim">// ----------------------------------------------------</tspan></text>
+    
+    <!-- Helmet Top -->
+    <text y="60"><tspan class="c-body">                   .---.</tspan></text>
+    <text y="78"><tspan class="c-body">                  /     \</tspan></text>
+    <text y="96"><tspan class="c-body">                 | </tspan><tspan class="visor-eye">◆   ◆</tspan><tspan class="c-body"> |</tspan>   <tspan class="c-dim">&lt;-- visor.Init(SOUL_FIRE)</tspan></text>
+    <text y="114"><tspan class="c-body">                 |  </tspan><tspan class="c-kw">:=</tspan><tspan class="c-body">  |</tspan></text>
+    <text y="132"><tspan class="c-body">                  \===/</tspan></text>
+
+    <!-- Torso made of Code Tokens -->
+    <text y="152"><tspan class="c-body">             .------' '------.</tspan></text>
+    <text y="170"><tspan class="c-body">            /  </tspan><tspan class="c-kw">package</tspan> <tspan class="c-str">"knight"</tspan><tspan class="c-body">   \</tspan></text>
+    <text y="188"><tspan class="c-body">           /   </tspan><tspan class="c-kw">type</tspan> <tspan class="c-type">Warrior</tspan> <tspan class="c-kw">struct</tspan><tspan class="c-body"> \</tspan></text>
+    <text y="206"><tspan class="c-body">          |    </tspan><tspan class="c-sym">HP</tspan>    <tspan class="c-type">int64</tspan><tspan class="c-body">           |</tspan></text>
+    <text y="224"><tspan class="c-body">          |    </tspan><tspan class="c-sym">Soul</tspan>  <tspan class="c-type">*Glaive</tspan><tspan class="c-body">         |  </tspan><tspan class="c-dim">/* Planted Blade */</tspan></text>
+    <text y="242"><tspan class="c-body">          |    </tspan><tspan class="c-sym">Oath</tspan>  <tspan class="c-kw">chan</tspan> <tspan class="c-type">bool</tspan><tspan class="c-body">       |       </tspan><tspan class="c-sym">/ \</tspan></text>
+    <text y="260"><tspan class="c-body">           \   </tspan><tspan class="c-body">}                 /       </tspan><tspan class="c-sym">| |</tspan></text>
+    <text y="278"><tspan class="c-body">            '-------. .---------'        </tspan><tspan class="c-body">|===|</tspan></text>
+
+    <!-- Lower Body & Glowing Greatsword -->
+    <text y="296"><tspan class="c-body">                    | |                 </tspan><tspan class="blade-anim">| § |</tspan></text>
+    <text y="314"><tspan class="c-body">                   /   \                </tspan><tspan class="blade-anim">| ∑ |</tspan></text>
+    <text y="332"><tspan class="c-body">                  |     |               </tspan><tspan class="blade-anim">| λ |</tspan></text>
+    <text y="350"><tspan class="c-body">                  |     |               </tspan><tspan class="blade-anim">| ∞ |</tspan></text>
+    <text y="368"><tspan class="c-body">                 /       \              </tspan><tspan class="blade-anim">| 0 |</tspan></text>
+    <text y="386"><tspan class="c-dim">___________</tspan><tspan class="c-body">____[__]___[__]____</tspan><tspan class="c-dim">__________</tspan><tspan class="blade-anim">\_/_</tspan><tspan class="c-dim">___________</tspan></text>
+  </g>
+
+  <!-- Interactive Terminal Prompt at Bottom -->
+  <g class="t-font" transform="translate(40, 445)">
+    <text y="0">
+      <tspan class="c-neon">wexxxew@arch</tspan><tspan class="c-body">:</tspan><tspan class="c-str">~/code</tspan><tspan class="c-body">$ go run knight.go --slay-bugs</tspan>
+      <tspan class="cursor" fill="#00f3ff">█</tspan>
+    </text>
+  </g>
+</svg>
