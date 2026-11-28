@@ -1,3 +1,3 @@
 <div align="center">
-  <img src="./eye_v2.gif" width="600" alt="Retro Red Eye" />
+  <img src="./eye_v3.gif" width="100%" alt="" />
 </div>
