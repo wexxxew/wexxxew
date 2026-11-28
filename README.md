@@ -1,3 +1,3 @@
 <div align="center">
-  <img src="./ascii_code_knight.svg" width="100%" alt="wexxxew - Code Knight" />
+  <img src="./retro_red_eye.svg" width="600" alt="Retro Red Eye" />
 </div>

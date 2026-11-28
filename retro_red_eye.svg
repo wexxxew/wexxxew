@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 350" width="100%" height="350">
+  <defs>
+    <!-- CRT Scanline Pattern for Sclera -->
+    <pattern id="scleraScanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#c4cca8" />
+      <rect y="2" width="4" height="2" fill="#7a8a68" />
+      <!-- subtle color noise pixels -->
+      <rect x="0" y="0" width="1" height="1" fill="#e2e8c0" opacity="0.6" />
+      <rect x="2" y="2" width="1" height="1" fill="#4e5c40" opacity="0.8" />
+      <rect x="3" y="1" width="1" height="1" fill="#ba6a50" opacity="0.3" />
+    </pattern>
+
+    <!-- CRT Scanline Pattern for Red Iris -->
+    <pattern id="irisScanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#d11a1a" />
+      <rect y="2" width="4" height="2" fill="#820909" />
+      <!-- noise grains -->
+      <rect x="1" y="0" width="1" height="1" fill="#ff4444" opacity="0.5" />
+      <rect x="3" y="2" width="1" height="1" fill="#4d0202" opacity="0.7" />
+    </pattern>
+
+    <!-- Eye Opening Stepped / Pixelated Clip Path -->
+    <!-- Approximate the pixel-stepped almond shape from the image -->
+    <clipPath id="eyeContourClip">
+      <path d="
+        M 160 175
+        L 175 160 L 195 145 L 220 130 L 250 115 L 285 105 L 325 100 L 365 105 L 400 115 L 430 130 L 455 145 L 475 160 L 490 175
+        L 475 190 L 455 205 L 430 220 L 400 235 L 365 245 L 325 250 L 285 245 L 250 235 L 220 220 L 195 205 L 175 190 Z
+      " />
+    </clipPath>
+
+    <!-- Subtle Glitch Shift Filter -->
+    <filter id="analogNoise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="1" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.12 0" />
+      <feComposite in="SourceGraphic" in2="noise" operator="over" />
+    </filter>
+  </defs>
+
+  <style>
+    /* Analog Eye Tracking */
+    @keyframes saccadeLook {
+      0%, 15% { transform: translate(0px, 0px); }
+      18%     { transform: translate(-32px, -3px); }
+      35%     { transform: translate(-32px, -3px); }
+      38%     { transform: translate(28px, 6px); }
+      55%     { transform: translate(28px, 6px); }
+      58%     { transform: translate(0px, -10px); }
+      75%     { transform: translate(0px, -10px); }
+      78%     { transform: translate(0px, 0px); }
+      100%    { transform: translate(0px, 0px); }
+    }
+
+    /* Pupil Breathing / Dilating */
+    @keyframes pupilPulse {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.08); }
+    }
+
+    /* Creepy Blink (Lids snapping shut & reopening) */
+    @keyframes analogBlink {
+      0%, 93%, 100% { transform: scaleY(0); }
+      95%           { transform: scaleY(1); }
+      97%           { transform: scaleY(0); }
+    }
+
+    /* CRT Horizontal Noise / VHS Jitter */
+    @keyframes vhsJitter {
+      0%, 100% { transform: translate(0, 0); opacity: 0.95; }
+      20%      { transform: translate(-1px, 0.5px); opacity: 1; }
+      40%      { transform: translate(1px, -0.5px); opacity: 0.92; }
+      60%      { transform: translate(-0.5px, -0.5px); opacity: 0.98; }
+      80%      { transform: translate(0.5px, 0.5px); opacity: 0.94; }
+    }
+
+    /* CRT Scanline Flicker */
+    @keyframes scanFlicker {
+      0%, 100% { opacity: 0.85; }
+      50%      { opacity: 1; }
+      75%      { opacity: 0.9; }
+    }
+
+    .iris-track {
+      animation: saccadeLook 9s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+    }
+    .pupil-breath {
+      transform-origin: 325px 175px;
+      animation: pupilPulse 4s ease-in-out infinite;
+    }
+    .eyelids {
+      transform-origin: 325px 175px;
+      animation: analogBlink 4.8s cubic-bezier(0.1, 0.9, 0.2, 1) infinite;
+    }
+    .crt-vhs {
+      animation: vhsJitter 0.2s steps(2) infinite;
+    }
+    .scan-layer {
+      animation: scanFlicker 0.15s steps(3) infinite;
+    }
+  </style>
+
+  <!-- Pitch Black Background -->
+  <rect width="100%" height="100%" fill="#000000" />
+
+  <!-- CRT VHS JITTER WRAPPER -->
+  <g class="crt-vhs">
+
+    <!-- Stepped Pixelated Outer Border / Contour (Dark Red / Glitch Bleed) -->
+    <path d="
+      M 156 175
+      L 172 158 L 193 142 L 218 127 L 248 112 L 283 102 L 325 97 L 367 102 L 402 112 L 432 127 L 457 142 L 478 158 L 494 175
+      L 478 192 L 457 208 L 432 223 L 402 238 L 367 248 L 325 253 L 283 248 L 248 238 L 218 223 L 193 208 L 172 192 Z
+    " fill="#000000" stroke="#7a1a1a" stroke-width="4" stroke-linejoin="bevel" />
+
+    <!-- Eye Inside: Masked with Stepped Contour -->
+    <g clip-path="url(#eyeContourClip)">
+      
+      <!-- Sclera (Белок) with retro CRT scanline texture -->
+      <rect x="150" y="90" width="350" height="170" fill="url(#scleraScanlines)" />
+
+      <!-- Bloodshot Edge Pixel Noise / Red Shading at Corners -->
+      <path d="M 160 175 L 210 145 L 210 205 Z" fill="#9e2a2b" opacity="0.35" />
+      <path d="M 490 175 L 440 145 L 440 205 Z" fill="#9e2a2b" opacity="0.35" />
+      <path d="M 280 100 L 370 100 L 370 115 L 280 115 Z" fill="#b01f1f" opacity="0.45" />
+
+      <!-- MOVING IRIS + PUPIL + GLARE -->
+      <g class="iris-track">
+
+        <!-- Iris Stepped Outer Edge Shadow (Black/Dark red pixel fringing) -->
+        <circle cx="325" cy="175" r="76" fill="#400404" />
+        
+        <!-- Large Blood Red Iris (Pattern with horizontal CRT lines) -->
+        <circle cx="325" cy="175" r="74" fill="url(#irisScanlines)" />
+
+        <!-- Pixelated / Stepped Iris Ring (Texture like the image) -->
+        <g opacity="0.25" fill="#000000">
+          <rect x="255" y="170" width="6" height="10" />
+          <rect x="260" y="145" width="8" height="8" />
+          <rect x="275" y="125" width="8" height="8" />
+          <rect x="300" y="108" width="10" height="6" />
+          <rect x="340" y="108" width="10" height="6" />
+          <rect x="365" y="125" width="8" height="8" />
+          <rect x="382" y="145" width="8" height="8" />
+          <rect x="388" y="170" width="6" height="10" />
+          <rect x="382" y="195" width="8" height="8" />
+          <rect x="365" y="215" width="8" height="8" />
+          <rect x="340" y="236" width="10" height="6" />
+          <rect x="300" y="236" width="10" height="6" />
+          <rect x="275" y="215" width="8" height="8" />
+          <rect x="260" y="195" width="8" height="8" />
+        </g>
+
+        <!-- Inner Iris Shadow Ring -->
+        <circle cx="325" cy="175" r="44" fill="none" stroke="#5a0404" stroke-width="4" opacity="0.8" />
+
+        <!-- Deep Pitch-Black Pupil with Pulse Animation -->
+        <g class="pupil-breath">
+          <circle cx="325" cy="175" r="34" fill="#000000" />
+          
+          <!-- Stepped Pupil Fringe -->
+          <rect x="290" y="170" width="4" height="10" fill="#000000" />
+          <rect x="356" y="170" width="4" height="10" fill="#000000" />
+          <rect x="320" y="140" width="10" height="4" fill="#000000" />
+          <rect x="320" y="206" width="10" height="4" fill="#000000" />
+
+          <!-- Pixel Glare / Reflection (Cluster of bright pixels at upper-left) -->
+          <!-- Exactly like in the user's reference image -->
+          <g fill="#f4eedb">
+            <!-- Main round-stepped glare block -->
+            <rect x="308" y="152" width="12" height="12" />
+            <rect x="312" y="148" width="8" height="4" />
+            <rect x="312" y="164" width="6" height="3" />
+            <rect x="305" y="155" width="3" height="6" />
+            <!-- Highlight core -->
+            <rect x="310" y="154" width="7" height="7" fill="#ffffff" />
+          </g>
+        </g>
+
+      </g> <!-- end iris-track -->
+
+      <!-- Eyelids (Blinking Animation overlay in pure black) -->
+      <g class="eyelids">
+        <path d="M 140 175 L 510 175 L 510 80 L 140 80 Z" fill="#000000" />
+        <path d="M 140 175 L 510 175 L 510 270 L 140 270 Z" fill="#000000" />
+      </g>
+
+      <!-- Overall Scanline Overlay for authentic analog TV feel -->
+      <g class="scan-layer" opacity="0.3" pointer-events="none">
+        <line x1="150" y1="105" x2="500" y2="105" stroke="#000" stroke-width="1.5" />
+        <line x1="150" y1="113" x2="500" y2="113" stroke="#000" stroke-width="1.5" />
+        <line x1="150" y1="121" x2="500" y2="121" stroke="#000" stroke-width="1.5" />
+        <line x1="150" y1="129" x2="500" y2="129" stroke="#000" stroke-width="1.5" />
+        <line x1="150" y1="137" x2="500" y2="137" stroke="#000" stroke-width="1.5" />
+        <line x1="150" y1="145" x2="500" y2="145" stroke="#000" stroke-width="1.5" />
+        <line x1="150" y1="153" x2="500" y2="153" stroke="#000" stroke-width="1.5" />
+        <line x1="150" y1="161" x2="500" y2="161" stroke="#000" stroke-width="1.5" />
+        <line x1="150" y1="169" x2="500" y2="169" stroke="#000" stroke-width="1.5" />
+        <line x1="150" y1="177" x2="500" y2="177" stroke="#000" stroke-width="1.5" />
+        <line x1="150" y1="185" x2="500" y2="185" stroke="#000" stroke-width="1.5" />
+        <line x1="150" y1="193" x2="500" y2="193" stroke="#000" stroke-width="1.5" />
+        <line x1="150" y1="201" x2="500" y2="201" stroke="#000" stroke-width="1.5" />
+        <line x1="150" y1="209" x2="500" y2="209" stroke="#000" stroke-width="1.5" />
+        <line x1="150" y1="217" x2="500" y2="217" stroke="#000" stroke-width="1.5" />
+        <line x1="150" y1="225" x2="500" y2="225" stroke="#000" stroke-width="1.5" />
+        <line x1="150" y1="233" x2="500" y2="233" stroke="#000" stroke-width="1.5" />
+        <line x1="150" y1="241" x2="500" y2="241" stroke="#000" stroke-width="1.5" />
+      </g>
+
+    </g> <!-- end clip -->
+
+  </g> <!-- end crt-vhs -->
+</svg>
